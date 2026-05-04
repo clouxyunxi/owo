@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="shortcut icon" href="c.ico">
+    <title>整活项目列表owo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <table border="1">
+    <tr>
+    <td>
+        <p><h2>整活项目列表owo</h2><br>所以项目将显示在下方↓</p><span style="width: 550px; display: inline-block;"></span>
+    </td>
+    </tr>
+    <tr>
+    <td id="project-list">
+        <!-- 项目列表 -->
+    </td>
+    </tr>
+    <tr>
+    <td>
+        <p>by cloux</p>
+    </td>
+    </tr>
+    </table>
+    <br>
+</body>
+<script>
+fetch('owo.txt')
+    .then(response => response.text())
+    .then(data => {
+        const lines = data.split(/\r?\n/);
+        const container = document.getElementById('project-list');
+        lines.forEach(line => {
+            line = line.trim();
+            if (!line) return;
+            const colonIndex = line.indexOf(':');
+            if (colonIndex > 0) {
+                const text = line.substring(0, colonIndex);
+                let url = line.substring(colonIndex + 1);
+                if (!/^https?:\/\//i.test(url)) {
+                    url = 'http://' + url;
+                }
+                const a = document.createElement('a');
+                a.href = url;
+                a.textContent = text;
+                a.target = '_blank';
+                container.appendChild(a);
+                container.appendChild(document.createElement('br'));
+            }
+        });
+    })
+    .catch(err => {
+        console.error('读取文件失败:', err);
+        document.getElementById('project-list').textContent = '加载失败: ' + err.message;
+    });
+</script>

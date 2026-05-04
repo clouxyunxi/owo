@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="shortcut icon" href="c.ico">
+    <title>整活项目列表owo-后端</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <table border="1">
+    <tr>
+    <td>
+        <p><h2>整活项目列表owo-后端</h2><br>可以在下方编辑项目列表↓</p><span style="width: 550px; display: inline-block;"></span>
+    </td>
+    </tr>
+    <tr>
+    <td id="project-list">
+        <textarea id="file-content" rows="10" style="width: 100%;"></textarea>
+    </td>
+    </tr>
+    <tr>
+    <td>
+        <form id="submit-form">
+            管理员密码: <input type="password" name="pwd" id="pwd-input"><input type="submit" value="提交"><span id="error-message" style="color: red;"></span>
+        </form>
+    </td>
+    </tr>
+    <tr>
+    <td>
+        <p>by cloux</p>
+    </td>
+    </tr>
+    </table>
+    <br>
+</body>
+<script>
+fetch('owo.txt')
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('file-content').value = data;
+    })
+    .catch(err => {
+        console.error('读取文件失败:', err);
+    });
+
+document.getElementById('submit-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const inputPassword = document.getElementById('pwd-input').value.trim();
+    const errorElement = document.getElementById('error-message');
+    
+    try {
+        const response = await fetch('owo1.txt');
+        const correctPassword = await response.text();
+        
+        if (inputPassword === correctPassword.trim()) {
+            const fileContent = document.getElementById('file-content').value;
+            await fetch('owo.txt', {
+                method: 'POST',
+                body: fileContent
+            });
+            errorElement.textContent = '保存成功';
+            errorElement.style.color = 'green';
+        } else {
+            errorElement.textContent = '密码错误';
+            errorElement.style.color = 'red';
+        }
+    } catch (err) {
+        console.error('操作失败:', err);
+        errorElement.textContent = '操作失败';
+        errorElement.style.color = 'red';
+    }
+});
+</script>
+</html>
